@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landing International · Case Study · Sophia Xu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Colors (from Figma) */
+      --ink:      #030712;   /* Gray/900 */
+      --body:     #262626;   /* Gray/gray-9 */
+      --accent:   #2A5C45;   /* Forest green (matches homepage card) */
+      --accent-dk:#1E4533;
+      --chip-bg:  rgba(42,92,69,0.10);
+      --line:     #E5E7EB;
+      --bg:       #FAF8F5;   /* Warm ivory, same as homepage */
+      --panel:    #FFFFFF;   /* Background behind transparent images (change here to retune all images) */
+
+      /* Fonts */
+      --font:     'Manrope', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Manrope', sans-serif;
+      --font-part:    'Plus Jakarta Sans', 'Manrope', sans-serif;   /* typeface for the Part 1 / Part 2 markers */
+
+      /* Layout: 12-col grid, 1080 content, gutter 36 (shared with homepage) */
+      --content:  1080px;
+      --pad:      clamp(20px, 5vw, 80px);
+      --gutter:   36px;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font);
+      color: var(--body);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, video { display: block; width: 100%; height: auto; }
+    ::selection { background: var(--accent); color: #fff; }
+
+    /* ─── Nav (same pill nav as homepage) ─── */
+    nav {
+      position: fixed; top: 16px; left: 32px; right: 32px; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px; height: 56px;
+      border-radius: 50px;
+      background: #FFFFFF;
+      border: 1px solid #D8D3EC;
+      transition: top .4s cubic-bezier(0.16,1,0.3,1), left .4s cubic-bezier(0.16,1,0.3,1),
+                  right .4s cubic-bezier(0.16,1,0.3,1), padding .4s cubic-bezier(0.16,1,0.3,1),
+                  border-radius .4s cubic-bezier(0.16,1,0.3,1), background .4s, border-color .4s, box-shadow .4s;
+    }
+    /* On scroll: the floating pill docks into a flat bar flush with the top edge */
+    nav.scrolled {
+      top: 0; left: 0; right: 0; padding: 0 64px;
+      border-radius: 0;
+      background: rgba(250,248,245,0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-color: transparent transparent rgba(0,0,0,0.06) transparent;
+      box-shadow: none;
+    }
+    .nav-logo { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; color: #383044; }
+    .nav-logo span { color: #9A82CE; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 450; color: #4A4260; letter-spacing: -0.1px; transition: color 0.2s; }
+    .nav-links a:hover { color: #9A82CE; }
+    @media (max-width: 768px) {
+      nav { left: 16px; right: 16px; padding: 0 24px; }
+      nav.scrolled { padding: 0 40px; }
+      .nav-links { display: none; }
+    }
+
+    /* ─── Page container + 12-col grid ─── */
+    /* Same box model as homepage .section-inner: 1080 max INCLUDING side padding */
+    .page { width: 100%; max-width: var(--content); padding: 0 var(--pad); margin: 0 auto; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+    .col-side { grid-column: 1 / span 4; }   /* label column */
+    .col-main { grid-column: 5 / span 8; }   /* content column */
+    .col-full { grid-column: 1 / -1; }
+
+    /* ─── Type ─── */
+    .eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 0;
+      text-transform: uppercase; color: var(--accent);
+      line-height: normal; margin-bottom: 8px;
+    }
+    .side-title {
+      font-size: 24px; font-weight: 500; line-height: 38px;
+      letter-spacing: -0.048px; color: var(--body);
+    }
+    .side-note { font-size: 16px; line-height: 1.4; color: var(--body); margin-top: 16px; }
+    .p { font-size: 16px; line-height: 26px; color: var(--body); }
+    .sub { font-size: 16px; font-weight: 700; color: var(--body); line-height: normal; }
+    .chip {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 8px 12px; border-radius: 20px;
+      background: var(--chip-bg); color: var(--body);
+      font-size: 12px; line-height: normal; white-space: nowrap;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ─── Hero ─── */
+    .hero { padding-top: 142px; }
+    .hero h1 {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 48px; letter-spacing: -0.48px; line-height: normal;
+      color: var(--ink); text-wrap: pretty; margin-bottom: 24px;
+    }
+    .hero .chips { margin-bottom: 24px; }
+    .hero-sub { font-size: 24px; line-height: normal; color: #000; text-wrap: pretty; }
+    .hero-img { margin-top: 28px; }
+
+    /* ─── Meta row ─── */
+    .meta {
+      margin-top: 50px; padding-bottom: 108px;
+      display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px;
+    }
+    .meta dt { font-size: 16px; font-weight: 700; color: #000; margin-bottom: 6px; }
+    .meta dd { font-size: 16px; line-height: 26px; color: #000; text-wrap: pretty; }
+
+    /* ─── Sections ─── */
+    .divider { border: 0; border-top: 1px solid var(--line); }
+    .section { padding: 60px 0; }
+    .section.tight-top { padding-top: 44px; }
+    /* Part markers: large, very faint green, left aligned; year sits underneath as a solid label */
+    .part-mark { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; margin-bottom: 44px; }
+    .part-num {
+      font-family: var(--font-part); font-weight: 700;
+      font-size: clamp(64px, 10vw, 120px); line-height: .95; letter-spacing: -0.04em;
+      color: rgba(42, 92, 69, 0.14);
+    }
+    /* Part markers, variant C: full-width tinted band */
+    .part-mark--band {
+      flex-direction: row; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px 0; margin-bottom: 48px;
+      background: rgba(42, 92, 69, 0.07);
+      box-shadow: 0 0 0 100vmax rgba(42, 92, 69, 0.07);   /* extends the band edge to edge of the screen */
+      clip-path: inset(0 -100vmax);
+    }
+    .part-title { font-family: var(--font-part); font-weight: 700; font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.02em; color: var(--accent); }
+    /* Part markers, variant B: big numeral + hairline + year */
+    .part-mark--line { gap: 10px; margin-bottom: 48px; }
+    .part-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    .part-row { display: flex; align-items: center; gap: 24px; }
+    .part-no {
+      font-family: var(--font-part); font-weight: 700; line-height: 1;
+      font-size: clamp(48px, 6.5vw, 76px); letter-spacing: -0.04em; color: var(--accent);
+    }
+    .part-rule { flex: 1; height: 1px; background: rgba(42, 92, 69, 0.35); }
+    .part-yr { font-family: var(--font-part); font-weight: 600; font-size: 20px; letter-spacing: -0.01em; color: var(--ink); }
+    .part-year { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+    /* right column vertical rhythm */
+    .stack { display: flex; flex-direction: column; }
+    .stack > * + * { margin-top: 24px; }
+    .stack > .gap-lg { margin-top: 64px; }
+    .stack > .gap-md { margin-top: 40px; }
+    .offset { padding-top: 24px; }          /* aligns body text with side-title's first line */
+
+    .quote-bar { display: flex; gap: 18px; }
+    .quote-bar::before { content: ''; flex: 0 0 4px; border-radius: 2px; background: var(--accent-dk); }
+
+    .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+    .card { display: flex; gap: 12px; }
+    .card::before { content: ''; flex: 0 0 4px; border-radius: 2px; background: var(--accent); }
+    .card h4 { font-size: 12px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+    .card p  { font-size: 12px; color: var(--body); line-height: normal; }
+
+    .sec-rule { border: 0; border-top: 1px solid var(--line); }
+    .item-title { font-size: 16px; font-weight: 700; color: var(--body); margin-bottom: 8px; }
+
+    .statement {
+      font-size: 30px; font-weight: 600; line-height: normal;
+      letter-spacing: -0.076px; color: var(--ink); text-wrap: pretty;
+    }
+
+    .media { border-radius: 16px; overflow: hidden; background: var(--panel); }
+    .media video, .media img { width: 100%; height: auto; display: block; }
+
+
+    /* ─── Gallery / carousel ─── */
+    .gallery { position: relative; outline: none; touch-action: pan-y; }
+    .g-stage { display: grid; }
+    .g-slide {
+      grid-area: 1 / 1; margin: 0; display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transform: translateX(16px);
+      transition: opacity .35s ease, transform .35s ease, visibility .35s;
+    }
+    .g-slide.is-active { opacity: 1; visibility: visible; transform: none; }
+    .g-slide.before { transform: translateX(-16px); }
+    .g-btn {
+      position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px;
+      border: 0; border-radius: 50%; background: #fff; color: var(--ink);
+      font-size: 26px; line-height: 1; padding-bottom: 3px; cursor: pointer;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.16);
+      opacity: 0; transition: opacity .2s, transform .2s, background .2s, color .2s;
+    }
+    .g-prev { left: 14px; } .g-next { right: 14px; }
+    .gallery:hover .g-btn, .gallery:focus-within .g-btn { opacity: 1; }
+    .g-btn:hover { background: var(--accent); color: #fff; transform: scale(1.06); }
+    .g-btn[disabled] { opacity: 0 !important; pointer-events: none; }
+    @media (hover: none) { .g-btn { opacity: 1; } }
+    .g-dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; }
+    .g-dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(3,7,18,0.22); cursor: pointer; transition: background .2s, transform .2s; }
+    .g-dot.is-active { background: var(--accent); transform: scale(1.25); }
+
+    .g-viewport { position: relative; }
+    .g-thumbs {
+      display: grid; gap: 12px; margin-top: 12px;          /* page background shows between big image and thumbnails */
+      grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    }
+    .g-thumb {
+      position: relative; padding: 0; border: 2px solid transparent; border-radius: 10px;
+      background: var(--panel); overflow: hidden; cursor: pointer; aspect-ratio: 3 / 2;
+      transition: border-color .2s, transform .2s;
+    }
+    .g-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; opacity: .6; transition: opacity .2s; }
+    .g-thumb:hover { transform: translateY(-1px); }
+    .g-thumb:hover img, .g-thumb.is-active img { opacity: 1; }
+    .g-thumb.is-active { border-color: var(--accent); }
+    .g-thumb.is-video::after {
+      content: ''; position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+      border-radius: 50%; background: rgba(3,7,18,.62)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center / 16px no-repeat;
+    }
+
+    /* ─── Image lightbox (click to enlarge) ─── */
+    .media img { cursor: zoom-in; }
+    .lb {
+      position: fixed; inset: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(16px, 4vw, 56px);
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s;
+      cursor: zoom-out;
+    }
+    .lb.open { opacity: 1; visibility: visible; }
+    .lb img {
+      max-width: 100%; max-height: 100%; width: auto; height: auto;
+      border-radius: 12px; box-shadow: 0 24px 80px rgba(0,0,0,0.18);
+      transform: scale(.97); transition: transform .25s ease;
+    }
+    .lb.open img { transform: scale(1); }
+    .lb-close {
+      position: absolute; top: 20px; right: 24px; width: 40px; height: 40px;
+      border: 0; border-radius: 50%; background: #fff; color: var(--ink);
+      font-size: 22px; line-height: 1; cursor: pointer;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    }
+    .lb-close:hover { color: var(--accent); }
+    .lb-nav {
+      position: absolute; top: 50%; width: 48px; height: 48px; margin-top: -24px;
+      border: 0; border-radius: 50%; background: #fff; color: var(--ink);
+      font-size: 28px; line-height: 1; padding-bottom: 3px; cursor: pointer;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.16); transition: background .2s, color .2s;
+    }
+    .lb-nav:hover { background: var(--accent); color: #fff; }
+    .lb-prev { left: 24px; } .lb-next { right: 24px; }
+    .lb-nav[hidden], .lb-count[hidden] { display: none; }
+    .lb-count { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; font-size: 13px; color: #6B7280; }
+
+    footer { padding: 72px 0 96px; }
+    footer .page { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: #6B7280; }
+    footer a:hover { color: var(--accent); }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 1024px) {
+      :root { --gutter: 24px; }
+      .hero h1 { font-size: 40px; }
+      .statement { font-size: 27px; }
+    }
+    @media (max-width: 768px) {
+      :root { --gutter: 16px; }
+      .col-side, .col-main { grid-column: 1 / -1; }
+      .col-side { margin-bottom: 24px; }
+      .offset { padding-top: 0; }
+      .hero { padding-top: 104px; }
+      .hero h1 { font-size: 34px; }
+      .hero-sub { font-size: 20px; }
+      .meta { grid-template-columns: 1fr 1fr; padding-bottom: 56px; }
+      .cards3 { grid-template-columns: 1fr; }
+      .g-thumbs { gap: 8px; margin-top: 8px; }
+      .section { padding: 44px 0; }
+      .statement { font-size: 22px; }
+      .stack > .gap-lg { margin-top: 48px; }
+      footer .page { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">Sophia Xu<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="food-for-thought.html">Thoughts</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- ═══ HERO ═══ -->
+    <header class="hero">
+      <div class="page">
+        <h1>Order Processing for a B2B Beauty Marketplace</h1>
+        <div class="chips">
+          <span class="chip">2020 shipped work</span>
+          <span class="chip">2026 AI-assisted exploration</span>
+        </div>
+        <p class="hero-sub">Turning a one-page spec into a multi-role order workflow — and, years later, asking whether it needed a status bar at all.</p>
+        <div class="media hero-img"><img src="images/landing2/hero.webp" alt="Landing Orders: the 2020 shipped design and two 2026 explorations" /></div>
+
+        <dl class="meta">
+          <div><dt>Role</dt><dd>UX Designer</dd></div>
+          <div><dt>Team</dt><dd>PM / Engineering / Design</dd></div>
+          <div><dt>Scope</dt><dd>Order management experience across three roles</dd></div>
+          <div><dt>Status</dt><dd>Shipped work + retrospective exploration</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <hr class="divider" style="margin:0 auto; width:calc(min(var(--content), 100%) - 2*var(--pad));" />
+
+    <!-- ═══ PART 1 ═══ -->
+    <section class="section">
+      <div class="page">
+        <div class="grid">
+          <div class="part-mark part-mark--band"><span class="part-title">Part 1</span><span class="part-yr">2020</span></div>
+
+          <div class="col-side">
+            <div class="eyebrow">Context</div>
+            <p class="side-title">The missing piece of a B2B beauty marketplace.</p>
+          </div>
+          <div class="col-main stack">
+            <p class="p offset">Landing connects international beauty brands with U.S. retailers. Inventory, Training, and Clean PreCheck had shipped; order processing didn't exist yet. I designed it with PM and engineering across three roles — Brand, Retailer, and Landing Admin.</p>
+            <div class="media gap-md" style="margin-top:40px"><img src="images/landing2/modules.webp" alt="Existing modules: Inventory, Training, Training. Needs to build: Orders, Admin Console, Admin Messaging" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" style="width:calc(min(var(--content), 100%) - 2*var(--pad)); margin:0 auto;" />
+
+    <section class="section">
+      <div class="page">
+        <div class="grid">
+          <div class="col-side">
+            <div class="eyebrow">The Challenge</div>
+            <p class="side-title">A dynamic, multi-party workflow inside a static-page system.</p>
+          </div>
+          <div class="col-main stack">
+            <p class="p offset">Existing modules were mostly static views. Order processing wasn't: it needed negotiation, state transitions, and handoffs — built on the existing design language without breaking it.</p>
+            <div>
+              <div class="eyebrow" style="margin-bottom:8px">Constraints</div>
+              <div class="quote-bar"><p class="p" style="line-height:normal">Extending an established design language to support more complex workflow while maintaining consistency.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" style="width:calc(min(var(--content), 100%) - 2*var(--pad)); margin:0 auto;" />
+
+    <section class="section">
+      <div class="page">
+        <div class="grid">
+          <div class="col-side">
+            <div class="eyebrow">Mapping the workflow</div>
+            <p class="side-title">A dynamic, multi-party workflow inside a static-page system.</p>
+          </div>
+          <div class="col-main stack">
+            <p class="p offset">I mapped how each action moved the order between states, decision points, and owners across Brand, Retailer, and Admin.</p>
+            <div class="media gap-md" style="margin-top:40px"><img src="images/landing2/flow.webp" alt="Order workflow flowchart across Retailer, Brand and Landing, with the negotiation loop highlighted" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" style="width:calc(min(var(--content), 100%) - 2*var(--pad)); margin:0 auto;" />
+
+    <!-- Design approach -->
+    <section class="section">
+      <div class="page">
+        <div class="grid">
+          <div class="col-side">
+            <div class="eyebrow">Design approach</div>
+            <p class="side-title">Three problems on one page.</p>
+            <p class="side-note">(Brand's view; Retailer and Admin follow the same patterns)</p>
+          </div>
+          <div class="col-main stack">
+            <div class="sub">Problems</div>
+            <div class="cards3" style="margin-top:24px">
+              <div class="card"><div><h4>Status &amp; Actions</h4><p>Progress, messages, and up to four actions were crammed into one area, hiding the real state.</p></div></div>
+              <div class="card"><div><h4>Information Hierarchy</h4><p>Products, terms, dates, and compliance weren't ordered around the review task.</p></div></div>
+              <div class="card"><div><h4>Order Editing</h4><p>Editable fields were scattered, with no guidance on what could change.</p></div></div>
+            </div>
+            <div class="gallery" data-gallery tabindex="0" role="group" aria-roledescription="carousel" aria-label="Problems" style="margin-top:40px">
+              <div class="g-viewport media">
+              <div class="g-stage">
+                <figure class="g-slide is-active"><img src="images/landing2/problem-1.webp" alt="Brand pending: order received and order amending, original design" /></figure>
+                <figure class="g-slide"><img src="images/landing2/problem-2.webp" alt="Retailer pending: order placed and order amending, original design" /></figure>
+                <figure class="g-slide"><img src="images/landing2/problem-3.webp" alt="Admin pending: order placed, original design" /></figure>
+                <figure class="g-slide"><img src="images/landing2/problem-4.webp" alt="Brand confirmed: order confirmed, original design" /></figure>
+              </div>
+              <button class="g-btn g-prev" type="button" aria-label="Previous image">‹</button>
+              <button class="g-btn g-next" type="button" aria-label="Next image">›</button>
+              <div class="g-dots"><button class="g-dot is-active" type="button" aria-label="Go to image 1"></button><button class="g-dot" type="button" aria-label="Go to image 2"></button><button class="g-dot" type="button" aria-label="Go to image 3"></button><button class="g-dot" type="button" aria-label="Go to image 4"></button></div>
+              </div>
+            </div>
+
+            <hr class="sec-rule" style="margin-top:60px" />
+
+            <div class="sub" style="margin-top:60px">Early Directions</div>
+            <p class="p" style="margin-top:24px">I explored three dimensions separately to better understand the design trade-offs:</p>
+            <div class="cards3" style="margin-top:24px">
+              <div class="card"><div><h4>Progress &amp; Status</h4><p>Separating lifecycle progress from messages and actions.</p></div></div>
+              <div class="card"><div><h4>Page Layout</h4><p>Prioritizing key order info while keeping details reachable.</p></div></div>
+              <div class="card"><div><h4>Guided Order Editing</h4><p>Helping users find editable fields across the order.</p></div></div>
+            </div>
+            <div class="gallery" data-gallery tabindex="0" role="group" aria-roledescription="carousel" aria-label="Early directions" style="margin-top:40px">
+              <div class="g-viewport media">
+              <div class="g-stage">
+                <figure class="g-slide is-active"><img src="images/landing2/explore-1.webp" alt="Progress and status: iteration 1 and iteration 2" /></figure>
+                <figure class="g-slide"><img src="images/landing2/explore-2.webp" alt="Page layout: layout 1 and layout 2" /></figure>
+                <figure class="g-slide"><video muted loop playsinline preload="metadata" controls controlslist="nodownload noremoteplayback" poster="images/landing2/landing-explore-3-poster.webp"><source src="videos/landing-explore-3.mp4" type="video/mp4" /></video></figure>
+            </div>
+              <button class="g-btn g-prev" type="button" aria-label="Previous image">‹</button>
+              <button class="g-btn g-next" type="button" aria-label="Next image">›</button>
+              <div class="g-dots"><button class="g-dot is-active" type="button" aria-label="Go to image 1"></button><button class="g-dot" type="button" aria-label="Go to image 2"></button><button class="g-dot" type="button" aria-label="Go to image 3"></button></div>
+              </div>
+            </div>
+
+            <hr class="sec-rule" style="margin-top:60px" />
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:60px">
+          <div class="col-side">
+            <p class="side-title">A clearer order page: status, review, and editing each in its place.</p>
+          </div>
+          <div class="col-main stack">
+            <div class="sub">Shipped Design</div>
+            <p class="p" style="margin-top:24px">I split progress, messaging, and actions apart; reorganized the page around review; and pulled every editable field into one drawer. Shipped across all three roles on a shared component library.</p>
+            <div class="media" style="margin-top:40px">
+              <video muted loop playsinline preload="metadata" controls controlslist="nodownload noremoteplayback" poster="images/landing2/landing-shipped-design-poster.webp">
+                <source src="videos/landing-shipped-design.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="media" style="margin-top:40px"><img src="images/landing2/progress.webp" alt="Progress indicator and messaging components" /></div>
+            <div class="media" style="margin-top:40px"><img src="images/landing2/editing.webp" alt="Atoms and molecules for order editing" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" style="width:calc(min(var(--content), 100%) - 2*var(--pad)); margin:0 auto;" />
+
+    <!-- ═══ PART 2 ═══ -->
+    <section class="section" style="padding-top:76px">
+      <div class="page">
+        <div class="grid">
+          <div class="part-mark part-mark--band"><span class="part-title">Part 2</span><span class="part-yr">2026</span></div>
+          <div class="col-full">
+            <p class="statement">Under a tight timeline and a fixed workflow, I refined the experience, not its logic. In 2026 I went back to the logic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:44px">
+      <div class="page">
+        <div class="grid">
+          <div class="col-side">
+            <div class="eyebrow">2026 retrospective</div>
+            <p class="side-title">Revisiting the logic I couldn't change then.</p>
+            <p class="side-note">Not how to review every field, but where attention needs to go.</p>
+          </div>
+          <div class="col-main stack">
+            <div class="sub">Key Observations + Insights</div>
+
+            <div style="margin-top:24px">
+              <div class="item-title">State Mismatch</div>
+              <p class="p" style="line-height:normal">"Pending" hid several rounds of negotiation, unlike any other state.</p>
+            </div>
+            <div class="media" style="margin-top:24px"><img src="images/landing2/states.webp" alt="Lifecycle state (macro) and the micro interaction states inside Pending" /></div>
+
+            <div style="margin-top:40px">
+              <div class="item-title">Redundant Stages</div>
+              <p class="p" style="line-height:normal">"Shipped" and "Invoiced" advanced together, so separate stages added nothing.</p>
+            </div>
+            <div class="media" style="margin-top:24px"><img src="images/landing2/sections.webp" alt="Annotated problems with the original progress bar" /></div>
+
+            <div style="margin-top:40px">
+              <div class="item-title">Wrong language</div>
+              <p class="p" style="line-height:normal">"Pending" never answered the user's real questions: What changed? Is it my turn? What do I do?</p>
+            </div>
+            <div class="media" style="margin-top:24px"><img src="images/landing2/humanmodel.webp" alt="System language versus what the user actually needed to know" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" style="width:calc(min(var(--content), 100%) - 2*var(--pad)); margin:0 auto;" />
+
+    <section class="section">
+      <div class="page">
+        <div class="grid">
+          <div class="col-side">
+            <div class="eyebrow">Design hypothesis</div>
+            <p class="side-title">What if the order didn't need a progress bar at all?</p>
+            <p class="side-note">Shift from tracking the lifecycle to guiding the decision.</p>
+          </div>
+          <div class="col-main stack">
+            <div>
+              <div class="item-title" style="line-height:normal">Exploration 1 - Review-first<br />Surface the exceptions, vouch for the rest.</div>
+              <p class="p" style="line-height:normal; margin-top:24px">Instead of reviewing every field, start with what is different about the order.</p>
+              <p class="p" style="line-height:normal; margin-top:16px">The logic follows from the observations above. If "Pending" hides several rounds of negotiation and never tells the brand what changed, whose turn it is, or what to do, then the interface should answer those questions directly instead of showing a lifecycle. Even in the shipped design, a brand still had to read every field to find what mattered.</p>
+              <p class="p" style="line-height:normal; margin-top:16px">So the system does the first pass. It compares the order against the retailer's terms and available inventory, surfaces only the deviations at the top, and collapses everything that matches into a checklist the brand can vouch for. Attention goes to the few things that need a decision, the full order stays one click away for verification, and the final call stays with the user.</p>
+              <div class="chips" style="margin-top:24px"><span class="chip">Hand-built in Figma</span></div>
+            </div>
+            <div class="media" style="margin-top:32px">
+              <video muted loop playsinline preload="metadata" controls controlslist="nodownload noremoteplayback" poster="images/landing2/landing-exploration-1-poster.webp">
+                <source src="videos/landing-exploration-1.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            <div style="margin-top:64px">
+              <div class="item-title" style="line-height:normal">Exploration 2 - Operational dashboard<br />A workspace that reads the order for you.</div>
+              <p class="p" style="line-height:normal; margin-top:24px">The order opens with a short summary in plain language: what changed, and what needs a decision.</p>
+              <p class="p" style="line-height:normal; margin-top:16px">Exploration 1 reorganized the page around exceptions. This one goes a step further and treats the order as a workspace rather than a document. It opens with a summary because the three questions users actually had (what changed, is it my turn, what do I need to do) are better answered in a sentence than in a status label.</p>
+              <p class="p" style="line-height:normal; margin-top:16px">Every flagged item links straight to where it can be resolved, so reading and acting happen in one move. The detail still lives in tabs for verification, and the decisions stay pinned beside it, so a brand can confirm, request changes, or cancel at any point without hunting for the button.</p>
+              <div class="chips" style="margin-top:24px"><span class="chip">Vibe-coded</span><span class="chip">Built with Claude Code</span></div>
+            </div>
+            <div class="media" style="margin-top:32px">
+              <video muted loop playsinline preload="metadata" controls controlslist="nodownload noremoteplayback" poster="images/landing2/landing-exploration-2-poster.webp">
+                <source src="videos/landing-exploration-2.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" style="width:calc(min(var(--content), 100%) - 2*var(--pad)); margin:0 auto;" />
+
+    <section class="section">
+      <div class="page">
+        <div class="grid">
+          <div class="col-side">
+            <div class="eyebrow">Reflection</div>
+            <p class="side-title">From translating requirements to questioning them.</p>
+          </div>
+          <div class="col-main">
+            <p class="p offset">Revisiting this work changed how I approach product requirements. A workflow can satisfy the PRD and still leave important assumptions unexamined, such as who owns the next action, what “pending” means, and which decisions require full order context. Going forward, I would raise these assumptions earlier with product and engineering, separate business rules from interface choices, and prototype competing models before committing to one.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page">
+      <a href="index.html#work">← Back to Portfolio</a>
+      <span>© 2026 Sophia Xu</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous image" hidden>‹</button>
+    <img id="lbImg" alt="" />
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next image" hidden>›</button>
+    <div class="lb-count" id="lbCount" hidden></div>
+  </div>
+
+  <script>
+    (function () {
+      /* nav: pill to bar on scroll */
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 30); });
+
+      /* ── Videos: autoplay only while visible (and on the active carousel slide) ── */
+      var vids = [].slice.call(document.querySelectorAll('.media video'));
+      var seen = new Set();
+      function syncVideos() {
+        vids.forEach(function (v) {
+          var slide = v.closest('.g-slide');
+          var active = !slide || slide.classList.contains('is-active');
+          if (seen.has(v) && active) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        });
+      }
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+        syncVideos();
+      }, { threshold: 0.5 });
+      vids.forEach(function (v) { vio.observe(v); });
+
+      /* ── Galleries (carousel) ── */
+      var galleries = [];
+      document.querySelectorAll('[data-gallery]').forEach(function (el) {
+        var slides = [].slice.call(el.querySelectorAll('.g-slide'));
+        var dots = [].slice.call(el.querySelectorAll('.g-dot'));
+        var prev = el.querySelector('.g-prev'), next = el.querySelector('.g-next');
+        var g = { el: el, slides: slides, i: 0 };
+        /* thumbnail strip (so readers can see there is more than one image) */
+        var strip = document.createElement('div');
+        strip.className = 'g-thumbs'; strip.style.setProperty('--n', slides.length);
+        var thumbs = slides.map(function (sl, k) {
+          var im = sl.querySelector('img'), vd = sl.querySelector('video');
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'g-thumb' + (vd ? ' is-video' : '');
+          b.setAttribute('aria-label', 'Show image ' + (k + 1));
+          var t = document.createElement('img');
+          t.src = im ? im.getAttribute('src') : vd.getAttribute('poster'); t.alt = '';
+          t.loading = 'lazy';
+          b.appendChild(t);
+          b.addEventListener('click', function (e) { e.stopPropagation(); g.go(k); });
+          strip.appendChild(b); return b;
+        });
+        el.appendChild(strip);
+        g.go = function (n) {
+          n = Math.max(0, Math.min(slides.length - 1, n));
+          slides.forEach(function (sl, k) {
+            sl.classList.toggle('is-active', k === n);
+            sl.classList.toggle('before', k < n);
+          });
+          dots.forEach(function (d, k) { d.classList.toggle('is-active', k === n); });
+          thumbs.forEach(function (t, k) { t.classList.toggle('is-active', k === n); });
+          prev.disabled = n === 0; next.disabled = n === slides.length - 1;
+          g.i = n;
+          slides.forEach(function (sl, k) { var v = sl.querySelector('video'); if (v && k !== n) v.pause(); });
+          syncVideos();
+        };
+        prev.addEventListener('click', function (e) { e.stopPropagation(); g.go(g.i - 1); });
+        next.addEventListener('click', function (e) { e.stopPropagation(); g.go(g.i + 1); });
+        dots.forEach(function (d, k) { d.addEventListener('click', function (e) { e.stopPropagation(); g.go(k); }); });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') g.go(g.i - 1);
+          if (e.key === 'ArrowRight') g.go(g.i + 1);
+        });
+        /* swipe on touch / trackpad drag */
+        var x0 = null;
+        el.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+        el.addEventListener('pointerup', function (e) {
+          if (x0 === null) return;
+          var dx = e.clientX - x0; x0 = null;
+          if (Math.abs(dx) > 40) g.go(g.i + (dx < 0 ? 1 : -1));
+        });
+        g.go(0); galleries.push(g);
+      });
+
+      /* ── Lightbox ── */
+      var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
+          lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'),
+          lbCount = document.getElementById('lbCount');
+      var group = [], idx = 0, owner = null;
+      function show() {
+        var img = group[idx];
+        lbImg.src = img.getAttribute('data-full') || img.currentSrc || img.src;
+        lbImg.alt = img.alt;
+        var multi = group.length > 1;
+        lbPrev.hidden = lbNext.hidden = lbCount.hidden = !multi;
+        lbPrev.style.visibility = idx === 0 ? 'hidden' : 'visible';
+        lbNext.style.visibility = idx === group.length - 1 ? 'hidden' : 'visible';
+        lbCount.textContent = (idx + 1) + ' / ' + group.length;
+      }
+      function open(img) {
+        var gal = img.closest('[data-gallery]');
+        owner = gal ? galleries.filter(function (g) { return g.el === gal; })[0] : null;
+        group = gal ? [].slice.call(gal.querySelectorAll('.g-slide img')) : [img];
+        idx = group.indexOf(img);
+        show();
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function close() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+        if (owner) owner.go(idx);          /* keep the carousel on the image you were viewing */
+      }
+      function step(d) { var n = idx + d; if (n >= 0 && n < group.length) { idx = n; show(); } }
+      document.querySelectorAll('.media img').forEach(function (img) {
+        img.setAttribute('tabindex', '0');
+        img.addEventListener('click', function () { open(img); });
+        img.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(img); });
+      });
+      lbPrev.addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
+      lbNext.addEventListener('click', function (e) { e.stopPropagation(); step(1); });
+      lb.addEventListener('click', close);
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
+      });
+    })();
+  </script>
+
+</body>
+</html>
