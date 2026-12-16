@@ -987,6 +987,18 @@
       .case-visual { min-height: 220px; }
       .meta-strip { flex-direction: column; gap: 12px; }
     }
+  
+    /* ─── "Coming soon" nav item ─── */
+    .nav-soon { position: relative; cursor: default; opacity: .55; }
+    .nav-soon:hover { color: inherit; }
+    .nav-soon::after {
+      content: attr(data-tip); position: absolute; top: calc(100% + 14px); left: 50%;
+      transform: translate(-50%, 4px); white-space: nowrap; pointer-events: none;
+      background: var(--black); color: #FAF8F5; font-size: 12px; font-weight: 500; letter-spacing: 0;
+      padding: 6px 11px; border-radius: 8px; opacity: 0; transition: opacity .2s, transform .2s;
+    }
+    .nav-soon:hover::after, .nav-soon:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+    .footer-links .nav-soon::after { top: auto; bottom: calc(100% + 10px); }
   </style>
 </head>
 <body>
@@ -997,7 +1009,7 @@
     <ul class="nav-links">
       <li><a href="#work">Work</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="food-for-thought.html">Thoughts</a></li>
+      <li><a class="nav-soon" data-tip="Coming soon" aria-disabled="true" tabindex="0">Thoughts</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -1294,7 +1306,7 @@
     <div class="footer-links">
       <a href="#work">Work</a>
       <a href="about.html">About</a>
-      <a href="food-for-thought.html">Thoughts</a>
+      <a class="nav-soon" data-tip="Coming soon" aria-disabled="true" tabindex="0">Thoughts</a>
       <a href="#contact">Contact</a>
     </div>
   </footer>
