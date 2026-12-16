@@ -560,6 +560,35 @@
     }
     .nav-soon:hover::after, .nav-soon:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
     .footer-links .nav-soon::after { top: auto; bottom: calc(100% + 10px); }
+  
+    /* ─── Mobile menu (hamburger) ─── */
+    .nav-toggle { display: none; }
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: flex; flex-direction: column; justify-content: center; gap: 6px;
+        width: 40px; height: 40px; margin-right: -8px; padding: 0 9px;
+        background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .nav-toggle span { display: block; height: 2px; border-radius: 2px; background: var(--black); transition: transform .3s var(--ease-out), opacity .2s; }
+      nav.open .nav-toggle span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+      nav.open .nav-toggle span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+      .nav-links {
+        display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+        flex-direction: column; gap: 0; padding: 6px 24px;
+        background: #fff; border: 1px solid var(--gray-4); border-radius: 24px;
+        box-shadow: 0 16px 40px rgba(56,48,68,.12);
+      }
+      nav.open .nav-links { display: flex; }
+      nav.scrolled .nav-links { border-radius: 0 0 24px 24px; border-top: 0; }
+      .nav-links li { border-bottom: 1px solid var(--gray-5); }
+      .nav-links li:last-child { border-bottom: 0; }
+      .nav-links a { display: block; padding: 16px 0; font-size: 17px; }
+      .nav-links .nav-soon { display: flex; align-items: center; gap: 10px; }
+      .nav-links .nav-soon::after {
+        position: static; transform: none; opacity: 1; background: none; color: var(--gray-3);
+        padding: 0; font-size: 13px; content: "Coming soon";
+      }
+    }
   </style>
 </head>
 <body>
@@ -572,6 +601,7 @@
       <li><a class="nav-soon" data-tip="Coming soon" aria-disabled="true" tabindex="0">Thoughts</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </nav>
 
   <!-- ─── HERO ─── -->
@@ -921,5 +951,15 @@
       window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 30); });
     })();
   </script>
+<script>
+  (function () {
+    var nav = document.getElementById('nav'); if (!nav) return;
+    var btn = nav.querySelector('.nav-toggle');
+    function set(o) { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!nav.classList.contains('open')); });
+    nav.querySelectorAll('.nav-links a[href]').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+  })();
+</script>
 </body>
 </html>
